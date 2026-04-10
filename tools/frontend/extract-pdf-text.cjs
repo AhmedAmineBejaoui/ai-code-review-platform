@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 const fs = require("node:fs");
-const { PDFParse } = require("pdf-parse");
+const pdfParse = require("pdf-parse");
 
 async function main() {
   const filePath = process.argv[2];
@@ -12,11 +12,9 @@ async function main() {
     return;
   }
 
-  let parser;
-
   try {
-    parser = new PDFParse({ data: fs.readFileSync(filePath) });
-    const result = await parser.getText();
+    const dataBuffer = fs.readFileSync(filePath);
+    const result = await pdfParse(dataBuffer);
     process.stdout.write(
       JSON.stringify({
         ok: true,
@@ -31,14 +29,6 @@ async function main() {
       }),
     );
     process.exitCode = 1;
-  } finally {
-    if (parser && typeof parser.destroy === "function") {
-      try {
-        await parser.destroy();
-      } catch {
-        // Best-effort cleanup only.
-      }
-    }
   }
 }
 
