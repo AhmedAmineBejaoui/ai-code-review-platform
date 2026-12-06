@@ -1,0 +1,43 @@
+name: Python Syntax Check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/backend/**/*.py"
+      - "tests/**/*.py"
+      - ".github/workflows/python-syntax.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "apps/backend/**/*.py"
+      - "tests/**/*.py"
+      - ".github/workflows/python-syntax.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-syntax-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    name: Compile Python sources
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile backend and tests
+        run: python -m compileall -q apps/backend/app tests
