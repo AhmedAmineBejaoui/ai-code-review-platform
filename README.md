@@ -1,6 +1,6 @@
 ﻿# AI Code Review Platform
 
-Plateforme de revue de code automatisÃ©e orientÃ©e sÃ©curitÃ© et qualitÃ©, basÃ©e sur FastAPI + Celery + Next.js, avec pipeline asynchrone, scan de secrets, analyse statique (Ruff + Semgrep), catÃ©gorisation de changement (bugfix/feature/refactor), dashboard web avec authentification (Clerk), gestion d'organisations, observabilitÃ© (Prometheus/Grafana) et intÃ©grations optionnelles (OpenAI, Qdrant, MinIO).
+Plateforme de revue de code automatisée orientée sécurité et qualité, basée sur FastAPI + Celery + Next.js, avec pipeline asynchrone, scan de secrets, analyse statique (Ruff + Semgrep), catégorisation de changement (bugfix/feature/refactor), dashboard web avec authentification (Clerk), gestion d'organisations, observabilité (Prometheus/Grafana) et intégrations optionnelles (OpenAI, Qdrant, MinIO).
 
 ---
 
@@ -60,15 +60,15 @@ npm run dev
 
 ## 1. Vue d'ensemble
 
-Le projet reÃ§oit des diffs (via API ou webhook GitHub), les pousse en file Redis, puis un worker Celery exÃ©cute un pipeline de revue :
+Le projet reçoit des diffs (via API ou webhook GitHub), les pousse en file Redis, puis un worker Celery exécute un pipeline de revue :
 
-- parsing du diff unifiÃ©,
+- parsing du diff unifié,
 - scan de secrets et redaction,
 - analyse statique Ruff/Semgrep,
 - classification du changement (F4 : bugfix/feature/refactor),
-- persistance des rÃ©sultats et mÃ©triques.
+- persistance des résultats et métriques.
 
-Le backend API est fonctionnel et documentÃ©. Le dashboard Next.js (`apps/dashboard`) est actif avec authentification Clerk, gestion multi-organisations, pages d'analyse, historique et rapports. Les modules `apps/cli` et `libs/contracts/*` sont prÃ©sents mais actuellement squelettiques (dossiers sans implÃ©mentation active).
+Le backend API est fonctionnel et documenté. Le dashboard Next.js (`apps/dashboard`) est actif avec authentification Clerk, gestion multi-organisations, pages d'analyse, historique et rapports. Les modules `apps/cli` et `libs/contracts/*` sont présents mais actuellement squelettiques (dossiers sans implémentation active).
 
 ---
 
@@ -77,8 +77,8 @@ Le backend API est fonctionnel et documentÃ©. Le dashboard Next.js (`apps/dash
 ### 2.1 Cas d'usage principal
 
 1. Soumettre un diff avec `POST /v1/analyze`.
-2. RÃ©cupÃ©rer `analysis_id`.
-3. Poller `GET /v1/analyses/{analysis_id}` jusqu'Ã  `COMPLETED`.
+2. Récupérer `analysis_id`.
+3. Poller `GET /v1/analyses/{analysis_id}` jusqu'à `COMPLETED`.
 4. Consommer :
    - `findings` (global),
    - `security_findings`,
@@ -86,33 +86,33 @@ Le backend API est fonctionnel et documentÃ©. Le dashboard Next.js (`apps/dash
    - `change_type` + `change_type_confidence` (F4),
    - `static_stats`, `redaction_stats`, `tool_runs`.
 
-### 2.2 RÃ©sultat attendu
+### 2.2 Résultat attendu
 
 Un objet d'analyse complet contient notamment :
 
 - statut (`RECEIVED/QUEUED/RUNNING/COMPLETED/FAILED`),
 - progression et stage,
-- dÃ©tails diff parsÃ© (fichiers/hunks/lignes),
-- findings sÃ©curitÃ© + qualitÃ©,
+- détails diff parsé (fichiers/hunks/lignes),
+- findings sécurité + qualité,
 - classification du changement (`bugfix|feature|refactor`),
-- traces d'exÃ©cution outils.
+- traces d'exécution outils.
 
 ### 2.3 Dashboard web
 
-Le dashboard Next.js (`apps/dashboard`) offre une interface utilisateur complÃ¨te :
+Le dashboard Next.js (`apps/dashboard`) offre une interface utilisateur complète :
 
-#### FonctionnalitÃ©s principales
+#### Fonctionnalités principales
 
-- **Authentification** : IntÃ©gration Clerk avec sign-in/sign-up, gestion de sessions
-- **Gestion d'organisations** : Support multi-organisations avec rÃ´les et permissions
-- **Analyses** : Visualisation des analyses de code, dÃ©tails des findings, statuts en temps rÃ©el
+- **Authentification** : Intégration Clerk avec sign-in/sign-up, gestion de sessions
+- **Gestion d'organisations** : Support multi-organisations avec rôles et permissions
+- **Analyses** : Visualisation des analyses de code, détails des findings, statuts en temps réel
 - **Historique** : Consultation de l'historique complet des analyses
-- **DiffÃ©rentiels** : Affichage enrichi des diffs avec annotations de sÃ©curitÃ©
-- **Rapports** : GÃ©nÃ©ration et export de rapports d'analyse
-- **RAG** : Interface pour recherche vectorielle (si Qdrant activÃ©)
+- **Différentiels** : Affichage enrichi des diffs avec annotations de sécurité
+- **Rapports** : Génération et export de rapports d'analyse
+- **RAG** : Interface pour recherche vectorielle (si Qdrant activé)
 - **Administration** : Panel admin pour gestion utilisateurs et configurations
 
-#### DÃ©marrage
+#### Démarrage
 
 ```bash
 cd apps/dashboard
@@ -126,9 +126,9 @@ Le dashboard sera accessible sur http://localhost:3001
 
 Variables d'environnement dans `apps/dashboard/.env.local` :
 
-- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` : ClÃ© publique Clerk
-- `CLERK_SECRET_KEY` : ClÃ© secrÃ¨te Clerk
-- `NEXT_PUBLIC_API_URL` : URL backend (dÃ©faut: http://localhost:8000)
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` : Clé publique Clerk
+- `CLERK_SECRET_KEY` : Clé secrète Clerk
+- `NEXT_PUBLIC_API_URL` : URL backend (défaut: http://localhost:8000)
 
 ---
 
@@ -138,62 +138,62 @@ Variables d'environnement dans `apps/dashboard/.env.local` :
 
 - Backend: FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, Celery, Redis, Psycopg3.
 - Analyse: Ruff, Semgrep, moteur de parsing diff, scanner de secrets.
-- DonnÃ©es: PostgreSQL.
-- ObservabilitÃ©: Prometheus, Grafana, Flower, exporters Redis/PostgreSQL.
-- Optionnel: OpenAI (rÃ©sumÃ©), Qdrant (vector search), MinIO (S3 artifacts).
+- Données: PostgreSQL.
+- Observabilité: Prometheus, Grafana, Flower, exporters Redis/PostgreSQL.
+- Optionnel: OpenAI (résumé), Qdrant (vector search), MinIO (S3 artifacts).
 
 ### 3.2 Pipeline d'analyse (worker)
 
 Le task Celery `analysis.run_minimal_pipeline` :
 
 1. met l'analyse en `RUNNING`,
-2. parse le diff unifiÃ©,
-3. exÃ©cute secret scan + redaction,
-4. exÃ©cute F4 (classification changement),
-5. exÃ©cute analyse statique (Ruff/Semgrep),
+2. parse le diff unifié,
+3. exécute secret scan + redaction,
+4. exécute F4 (classification changement),
+5. exécute analyse statique (Ruff/Semgrep),
 6. persiste findings + tool runs,
 7. met l'analyse en `COMPLETED` ou `FAILED`.
 
-### 3.3 F4 â€“ catÃ©gorisation changement
+### 3.3 F4 – catégorisation changement
 
-La classification est en place dans le backend (`heuristic` actuellement), basÃ©e sur:
+La classification est en place dans le backend (`heuristic` actuellement), basée sur:
 
-- mÃ©tadonnÃ©es PR/commit/labels/branch,
-- prÃ©fixes conventional commits (`fix:`, `feat:`, `refactor:`),
+- métadonnées PR/commit/labels/branch,
+- préfixes conventional commits (`fix:`, `feat:`, `refactor:`),
 - ratio additions/deletions,
 - types de fichiers (new/renamed/test/config),
 - taille et structure du diff.
 
-Sortie stockÃ©e dans `analyses` :
+Sortie stockée dans `analyses` :
 
 - `change_type` (`bugfix|feature|refactor`),
 - `change_type_confidence` (`0..1`),
 - `change_type_source` (`heuristic|llm`),
 - `change_type_signals` (JSON des signaux).
 
-Migration associÃ©e : `20260301_0009_f4_change_classification.py`.
+Migration associée : `20260301_0009_f4_change_classification.py`.
 
 ### 3.4 Organisations et multi-tenancy
 
-Support organisations multi-tenant intÃ©grÃ© (migration `20260306_0011_organizations.py`) :
+Support organisations multi-tenant intégré (migration `20260306_0011_organizations.py`) :
 
-- **Organizations** : EntitÃ©s principales pour regrouper utilisateurs et analyses
-  - `id` : Identifiant unique (synchronisÃ© avec Clerk)
+- **Organizations** : Entités principales pour regrouper utilisateurs et analyses
+  - `id` : Identifiant unique (synchronisé avec Clerk)
   - `slug` : Slug unique pour URLs
   - `name` : Nom de l'organisation
   - `is_active` : Statut activation
 
-- **Memberships** : Relation utilisateurs-organisations avec rÃ´les
-  - RÃ´les supportÃ©s : `owner`, `admin`, `member`, `viewer`
+- **Memberships** : Relation utilisateurs-organisations avec rôles
+  - Rôles supportés : `owner`, `admin`, `member`, `viewer`
   - Permissions RBAC configurables
 
-- **Isolation des donnÃ©es** : Analyses et ressources isolÃ©es par organisation
+- **Isolation des données** : Analyses et ressources isolées par organisation
 
 Les dashboards et APIs respectent automatiquement le contexte organisationnel.
 
 ---
 
-## 4. SchÃ©mas high-level
+## 4. Schémas high-level
 
 ### 4.1 Architecture globale (runtime local)
 
@@ -218,7 +218,7 @@ Clients (Webhook GitHub / REST API)
       â”‚
       â””â”€â–º Organizations & Memberships
 
-ObservabilitÃ©:
+Observabilité:
 Prometheus :9090 -> scrape FastAPI/Flower/exporters/MinIO
 Grafana    :3000 -> dashboards
 Flower     :5555 -> monitoring Celery
@@ -273,7 +273,7 @@ graph TD
   PR --> GF
 ```
 
-Pour un schÃ©ma encore plus dÃ©taillÃ©: `docs/architecture/architecture.md`.
+Pour un schéma encore plus détaillé: `docs/architecture/architecture.md`.
 
 ---
 
@@ -285,8 +285,8 @@ ai-code-review-platform/
 â”‚  â”œâ”€ backend/                 # Service principal (FastAPI + Celery + Alembic)
 â”‚  â”‚  â”œâ”€ app/
 â”‚  â”‚  â”‚  â”œâ”€ api/http/          # Endpoints REST + webhook
-â”‚  â”‚  â”‚  â”œâ”€ core/              # Pipeline, sÃ©curitÃ©, classification, static analysis
-â”‚  â”‚  â”‚  â”œâ”€ data/              # ModÃ¨les/repositories DB
+│  │  │  ├─ core/              # Pipeline, sécurité, classification, static analysis
+│  │  │  ├─ data/              # Modèles/repositories DB
 â”‚  â”‚  â”‚  â””â”€ workers/           # Celery app + tasks
 â”‚  â”‚  â”œâ”€ alembic/
 â”‚  â”‚  â”‚  â””â”€ versions/          # Migrations SQL
@@ -297,9 +297,9 @@ ai-code-review-platform/
 â”‚  â”‚  â”œâ”€ lib/                  # Utilitaires (auth, roles, etc.)
 â”‚  â”‚  â””â”€ clerk-nextjs/         # Configuration Clerk
 â”‚  â””â”€ cli/                     # Placeholder (src vide)
-â”œâ”€ Developer Dashboard Features/ # Prototype dashboard (Vite/React, rÃ©fÃ©rence Figma)
+├─ Developer Dashboard Features/ # Prototype dashboard (Vite/React, référence Figma)
 â”œâ”€ infra/
-â”‚  â”œâ”€ local/docker-compose.yml # Stack locale complÃ¨te
+│  ├─ local/docker-compose.yml # Stack locale complète
 â”‚  â”œâ”€ observability/           # Prometheus + dashboards Grafana
 â”‚  â””â”€ cloud/                   # Guide cloud + configs Fly
 â”œâ”€ docs/
@@ -312,29 +312,29 @@ ai-code-review-platform/
 
 ---
 
-## 6. PrÃ©requis
+## 6. Prérequis
 
 ### 6.1 Outils minimaux
 
-| Outil | Version recommandÃ©e | Obligatoire |
+| Outil | Version recommandée | Obligatoire |
 |---|---:|---|
-| Docker Desktop | rÃ©cente | Oui (mode Docker) |
-| Docker Compose plugin | rÃ©cente | Oui |
-| Git | rÃ©cente | Oui |
+| Docker Desktop | récente | Oui (mode Docker) |
+| Docker Compose plugin | récente | Oui |
+| Git | récente | Oui |
 | Python | 3.11+ | Oui (mode host/tests) |
 | Poetry | 1.8+ | Oui (backend local) |
-| Make | GNU Make | Optionnel mais conseillÃ© |
+| Make | GNU Make | Optionnel mais conseillé |
 
 ### 6.2 Installation rapide Windows
 
 - Make via Winget: `winget install GnuWin32.Make`
-- ou utiliser Git Bash sans Make et exÃ©cuter les commandes `docker compose` / `poetry` directement.
+- ou utiliser Git Bash sans Make et exécuter les commandes `docker compose` / `poetry` directement.
 
 ---
 
 ## 7. Configuration `.env`
 
-### 7.1 CrÃ©ation
+### 7.1 Création
 
 ```bash
 # Git Bash / Linux / macOS
@@ -348,14 +348,14 @@ Copy-Item .env.example .env
 
 ### 7.2 Variables critiques
 
-| Variable | Valeur locale type | RÃ´le |
+| Variable | Valeur locale type | Rôle |
 |---|---|---|
 | `DATABASE_URL` | `postgresql+psycopg://postgres:simplepass@localhost:5432/ai_code_review_platform` | DB principale |
 | `REDIS_URL` | `redis://localhost:6380/0` | broker/cache |
-| `CELERY_BROKER_URL` | `redis://localhost:6380/0` | file tÃ¢ches |
-| `CELERY_RESULT_BACKEND` | `redis://localhost:6380/1` | backend rÃ©sultats |
+| `CELERY_BROKER_URL` | `redis://localhost:6380/0` | file tâches |
+| `CELERY_RESULT_BACKEND` | `redis://localhost:6380/1` | backend résultats |
 | `GITHUB_WEBHOOK_SECRET` | `local-dev-secret` | validation HMAC webhook |
-| `CELERY_WORKER_POOL` | `solo` (host Windows) | stabilitÃ© Celery Windows |
+| `CELERY_WORKER_POOL` | `solo` (host Windows) | stabilité Celery Windows |
 
 ### 7.3 Variables optionnelles
 
@@ -364,7 +364,7 @@ Copy-Item .env.example .env
 - Object storage : `OBJECT_STORAGE_ENABLED=true`, `MINIO_ENDPOINT=localhost:9000`
 - RBAC : `RBAC_ENFORCEMENT_ENABLED=true`
 
-### 7.4 GÃ©nÃ©rer clÃ© de chiffrement
+### 7.4 Générer clé de chiffrement
 
 ```bash
 make generate-fernet-key
@@ -378,9 +378,9 @@ python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().d
 
 ---
 
-## 8. ExÃ©cution en local avec Docker (recommandÃ©)
+## 8. Exécution en local avec Docker (recommandé)
 
-### 8.1 DÃ©marrage standard
+### 8.1 Démarrage standard
 
 ```bash
 make build
@@ -388,13 +388,13 @@ make up
 make migrate
 ```
 
-### 8.2 VÃ©rification
+### 8.2 Vérification
 
 ```bash
 curl http://localhost:8000/healthz
 ```
 
-RÃ©ponse attendue:
+Réponse attendue:
 
 ```json
 {"status":"ok"}
@@ -422,7 +422,7 @@ RÃ©ponse attendue:
 
 ---
 
-## 9. ExÃ©cution locale hybride (API/Worker sur host)
+## 9. Exécution locale hybride (API/Worker sur host)
 
 Utile pour debug Python avec hot reload.
 
@@ -587,7 +587,7 @@ Technologies :
 
 ### 10.2 Dashboard Features (Prototype Figma)
 
-Le dossier `Developer Dashboard Features` contient un prototype standalone basÃ© sur un design Figma :
+Le dossier `Developer Dashboard Features` contient un prototype standalone basé sur un design Figma :
 
 ```bash
 cd "Developer Dashboard Features"
@@ -595,11 +595,11 @@ npm install
 npm run dev
 ```
 
-Ce prototype sert de rÃ©fÃ©rence de design et n'est pas utilisÃ© en production. Il utilise Vite/React.
+Ce prototype sert de référence de design et n'est pas utilisé en production. Il utilise Vite/React.
 
 ---
 
-## 11. Commandes complÃ¨tes
+## 11. Commandes complètes
 
 ### 11.1 Makefile
 
@@ -671,25 +671,25 @@ python -m celery -A app.workers.celery_app.celery_app worker --loglevel=info -Q 
 
 ## 12. API HTTP (contrat d'usage)
 
-PrÃ©fixe principal: `/v1`
+Préfixe principal: `/v1`
 
 ### 12.1 Endpoints
 
-| MÃ©thode | Endpoint | Description |
+| Méthode | Endpoint | Description |
 |---|---|---|
 | `POST` | `/v1/analyze` | Soumettre diff JSON |
 | `POST` | `/v1/analyses` | Alias de `/v1/analyze` |
 | `POST` | `/v1/analyze/stream` | Soumettre diff en stream |
 | `POST` | `/v1/analyses/stream` | Alias stream |
-| `GET` | `/v1/analyses/{analysis_id}` | DÃ©tails d'analyse |
-| `GET` | `/v1/analyses` | Liste paginÃ©e |
+| `GET` | `/v1/analyses/{analysis_id}` | Détails d'analyse |
+| `GET` | `/v1/analyses` | Liste paginée |
 | `POST` | `/v1/analyses/{analysis_id}/status` | Update statut |
 | `POST` | `/v1/analyses/{analysis_id}/findings` | Ajout finding manuel |
-| `POST` | `/webhooks/github` | RÃ©ception webhook GitHub |
+| `POST` | `/webhooks/github` | Réception webhook GitHub |
 | `GET` | `/healthz` | Health check |
 | `GET` | `/metrics` | Metrics Prometheus |
 
-### 12.2 Exemple JSON (crÃ©ation d'analyse)
+### 12.2 Exemple JSON (création d'analyse)
 
 ```json
 {
@@ -738,11 +738,11 @@ Invoke-RestMethod -Uri "http://localhost:8000/v1/analyses/$id" -Method Get
 
 ---
 
-## 13. Migrations base de donnÃ©es
+## 13. Migrations base de données
 
-### 13.1 Ã‰tat actuel
+### 13.1 État actuel
 
-Migrations prÃ©sentes (ordre):
+Migrations présentes (ordre):
 
 - `20260227_0001_create_analyses.py`
 - `20260227_0002_t2_schema_and_lifecycle.py`
@@ -772,7 +772,7 @@ poetry run alembic -c alembic.ini upgrade head
 
 ---
 
-## 14. Tests, qualitÃ© et CI/CD
+## 14. Tests, qualité et CI/CD
 
 ### 14.1 Local
 
@@ -798,8 +798,8 @@ Workflow `cd.yml`:
 
 1. build image backend,
 2. push GHCR,
-3. dÃ©ploiement Fly.io API,
-4. dÃ©ploiement Fly.io Worker.
+3. déploiement Fly.io API,
+4. déploiement Fly.io Worker.
 
 ### 14.4 Review automatique PR via GitHub Actions
 
@@ -829,7 +829,7 @@ Fichiers:
 
 ---
 
-## 15. ObservabilitÃ© et supervision
+## 15. Observabilité et supervision
 
 ### 15.1 Prometheus
 
@@ -838,14 +838,14 @@ Fichiers:
 
 ### 15.2 Grafana
 
-Dashboards provisionnÃ©s:
+Dashboards provisionnés:
 
 - `infra/observability/grafana/dashboards/fastapi.json`
 - `infra/observability/grafana/dashboards/celery.json`
 - `infra/observability/grafana/dashboards/redis.json`
 - `infra/observability/grafana/dashboards/postgresql.json`
 
-Credentials locales par dÃ©faut : `admin / admin`.
+Credentials locales par défaut : `admin / admin`.
 
 ---
 
@@ -863,13 +863,13 @@ Première étape recommandée :
 
 ## 17. Troubleshooting (Windows/Linux)
 
-### 17.1 `alembic upgrade head` Ã©choue
+### 17.1 `alembic upgrade head` échoue
 
-Causes frÃ©quentes:
+Causes fréquentes:
 
-- commande lancÃ©e hors `apps/backend`,
+- commande lancée hors `apps/backend`,
 - `.env` absent/invalide,
-- PostgreSQL non dÃ©marrÃ©,
+- PostgreSQL non démarré,
 - URL SQLAlchemy incorrecte.
 
 Correctif:
@@ -897,45 +897,45 @@ cd "C:\Users\Ahmed Amin Bejoui\Desktop\ai-code-review-platform\apps\backend"
 python -m celery -A app.workers.celery_app.celery_app worker --loglevel=info -Q analyses -P solo
 ```
 
-### 17.4 Analyse bloquÃ©e Ã  `QUEUED`
+### 17.4 Analyse bloquée à `QUEUED`
 
-VÃ©rifier:
+Vérifier:
 
 - worker actif,
 - broker Redis reachable,
-- queue `analyses` identique cÃ´tÃ© API + worker,
-- `CELERY_TASK_ALWAYS_EAGER` non activÃ© par erreur en prod.
+- queue `analyses` identique côté API + worker,
+- `CELERY_TASK_ALWAYS_EAGER` non activé par erreur en prod.
 
 ---
 
-## 18. SÃ©curitÃ©
+## 18. Sécurité
 
-- Ne jamais committer `.env` rÃ©el.
-- `diff_redacted` est utilisÃ© pour Ã©viter l'exposition de secrets.
+- Ne jamais committer `.env` réel.
+- `diff_redacted` est utilisé pour éviter l'exposition de secrets.
 - Activer RBAC en production (`RBAC_ENFORCEMENT_ENABLED=true`).
 - Garder `ALLOW_UNSAFE_DIFF_API=false` en production.
 - Chiffrer les secrets avec `SECRETS_ENCRYPTION_KEY`.
-- Faire rotation des clÃ©s/tokens si exposition.
+- Faire rotation des clés/tokens si exposition.
 
 ---
 
-## 19. Ã‰tat courant des modules
+## 19. État courant des modules
 
-| Module | Ã‰tat |
+| Module | État |
 |---|---|
 | `apps/backend` | âœ… Actif et fonctionnel - API FastAPI + Celery + Alembic |
 | `apps/dashboard` | âœ… Actif et fonctionnel - Dashboard Next.js avec Clerk (auth), pages analyses, organisations, rapports |
-| `Developer Dashboard Features` | ðŸ“¦ Prototype de rÃ©fÃ©rence - Bundle Vite/React basÃ© sur design Figma |
-| `apps/cli` | â¸ï¸ Placeholder - Dossier prÃ©sent, source vide |
-| `libs/contracts/pydantic` | â¸ï¸ Placeholder - Dossier prÃ©sent, vide |
-| `libs/contracts/typescript` | â¸ï¸ Placeholder - Dossier prÃ©sent, vide |
-| `scripts` | â¸ï¸ Placeholder - Dossier prÃ©sent, vide |
+| `Developer Dashboard Features` | 📦 Prototype de référence - Bundle Vite/React basé sur design Figma |
+| `apps/cli` | â¸ï¸ Placeholder - Dossier présent, source vide |
+| `libs/contracts/pydantic` | â¸ï¸ Placeholder - Dossier présent, vide |
+| `libs/contracts/typescript` | â¸ï¸ Placeholder - Dossier présent, vide |
+| `scripts` | â¸ï¸ Placeholder - Dossier présent, vide |
 
 ---
 
-## RÃ©fÃ©rences internes
+## Références internes
 
-- Architecture dÃ©taillÃ©e: `docs/architecture/architecture.md`
+- Architecture détaillée: `docs/architecture/architecture.md`
 - Test manuel Windows: `docs/runbooks/manual-test-windows.md`
 - Guide cloud: `infra/cloud/README.md`
 - Stack locale Docker: `infra/local/docker-compose.yml`
@@ -946,7 +946,7 @@ VÃ©rifier:
 
 ## Licence
 
-Ce projet est distribuÃ© sous licence MIT. Voir `LICENSE`.
+Ce projet est distribué sous licence MIT. Voir `LICENSE`.
 
 ---
 
