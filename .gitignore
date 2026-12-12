@@ -47,3 +47,11 @@ qdrant_storage/
 .env.*
 !.env.example
 !.env.*.example
+
+# Ignore generated private keys and signing material
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
