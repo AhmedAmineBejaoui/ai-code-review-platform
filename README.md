@@ -1,3 +1,30 @@
+<!-- portfolio-language-guide -->
+# ai-code-review-platform
+
+**English** · [Deutsch](#deutsch) · [Français](#français)
+
+Asynchronous code review with static analysis, secret scanning and a dashboard. · Python
+
+<details>
+<summary>Deutsch</summary>
+
+## Deutsch
+
+Asynchrone Codeprüfung mit statischer Analyse, Secret-Scanning und Dashboard. · Python
+
+</details>
+
+<details>
+<summary>Français</summary>
+
+## Français
+
+Revue de code asynchrone avec analyse statique, détection de secrets et tableau de bord. · Python
+
+</details>
+
+---
+
 ﻿# AI Code Review Platform
 
 Plateforme de revue de code automatisée orientée sécurité et qualité, basée sur FastAPI + Celery + Next.js, avec pipeline asynchrone, scan de secrets, analyse statique (Ruff + Semgrep), catégorisation de changement (bugfix/feature/refactor), dashboard web avec authentification (Clerk), gestion d'organisations, observabilité (Prometheus/Grafana) et intégrations optionnelles (OpenAI, Qdrant, MinIO).
