@@ -9,7 +9,7 @@ python = "^3.11"
 fastapi = ">=0.100,<0.142"
 pydantic = "^2.10.6"
 pydantic-settings = "^2.8.1"
-uvicorn = {version = ">=0.22,<0.57", extras = ["standard"]}
+uvicorn = {version = ">=0.22,<0.58", extras = ["standard"]}
 websockets = "^16.0"
 psycopg = {version = "^3.2.10", extras = ["binary"]}
 psycopg-pool = "^3.2.2"
