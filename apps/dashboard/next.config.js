@@ -13,9 +13,17 @@ const nextConfig = {
 
   turbopack: {
     root: __dirname,
+    resolveAlias: {
+      "monaco-editor/esm/vs/editor/editor.api.js": "monaco-editor",
+    },
   },
 
   webpack: (config, { isServer }) => {
+    // y-monaco imports a legacy internal path; use Monaco's public API instead.
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      "monaco-editor/esm/vs/editor/editor.api.js$": "monaco-editor",
+    };
     if (!isServer) {
       config.resolve.fallback = {
         ...config.resolve.fallback,
